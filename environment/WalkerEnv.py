@@ -41,7 +41,7 @@ class WalkerEnv(extendedEnv, utils.EzPickle):
         self.num_actions = 8
 
         self.observation_space = Box(low=-np.inf, high=np.inf, shape=(self.num_states, ), dtype=np.float32)
-        self.action_space = Box(low=-1, high=1, shape=(4,), dtype=np.float32, seed=self.np_random)
+        self.action_space = Box(low=-1, high=1, shape=(self.num_actions,), dtype=np.float32, seed=self.np_random)
         model = mjcf_to_mjmodel(make_walker_sim(self.num_walkers, self.frequency))  # create a mujoco model
 
         self.metadata = {
@@ -87,7 +87,10 @@ class WalkerEnv(extendedEnv, utils.EzPickle):
             state_i = np.concatenate((pos, vel), dtype=np.float32)
             states.append(state_i)
 
-            rew = self.reward_function(state_i, ctrl[i * 4:(i + 1) * 4])
+            rew = self.reward_function(
+                state_i,
+                ctrl[i * self.num_actions:(i + 1) * self.num_actions],
+            )
             rewards.append(rew)  # reward is the negative sin of the angle
 
         if self.render_mode == 'human':  # if rendering is enabled, render after each simulation step

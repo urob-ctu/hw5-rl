@@ -72,4 +72,4 @@ Make sure you follow the exact specification described in `WalkerPolicy.py` and 
 
 ### Troubleshooting
 
-If you run into some issues that you or an LLM of your choice can't resolve, please let me know at `mrkosmic@fel.cvut.cz`. I will ask my LLM :)
+If you run into some issues that you or an LLM of your choice can't resolve, please let me know at `vondrvo5@fel.cvut.cz`. I will ask my LLM :)
